@@ -1,0 +1,19 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Blender as a Python module + test deps
+        run: pip install bpy==5.3.0 numpy pillow
+      - name: Bridge protocol test
+        run: python tests/test_bridge.py
+      - name: Render every skill (tiny draft frames)
+        run: python tests/smoke.py
